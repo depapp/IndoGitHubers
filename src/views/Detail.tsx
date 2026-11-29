@@ -7,7 +7,7 @@ import {
   Share2Icon,
   UserCheck2Icon,
 } from 'lucide-react'
-import { useState } from 'react'
+import { type SyntheticEvent, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { CopyButton } from '@/components/CopyButton'
 import { EmptyState } from '@/components/EmptyState'
@@ -31,6 +31,11 @@ import { useMostActiveUsers } from '@/lib/api'
 import { formatNumber, makeInitial, shareToSocial } from '@/lib/utils'
 
 const BADGE_ORIGIN = 'https://indogithubers.net'
+
+// Third-party stat cards go down without notice; hide them instead of showing a broken image.
+const hideOnError = (event: SyntheticEvent<HTMLImageElement>) => {
+  event.currentTarget.style.display = 'none'
+}
 
 export const Detail = () => {
   const { data, isLoading, isError } = useMostActiveUsers()
@@ -148,8 +153,9 @@ export const Detail = () => {
 
       <div className="relative max-w-4xl mx-auto flex flex-col justify-center items-center gap-4 py-4">
         <img
-          src={`https://github-profile-trophy.vercel.app/?username=${username}&theme=algolia&margin-w=5&margin-h=5`}
+          src={`https://github-trophies.vercel.app/?username=${username}&theme=algolia&margin-w=5&margin-h=5`}
           alt="Github Trophy"
+          onError={hideOnError}
           className="h-auto w-full"
           loading="lazy"
         />
@@ -157,12 +163,14 @@ export const Detail = () => {
           <img
             src={`https://github-readme-streak-stats.herokuapp.com/?user=${username}&theme=algolia`}
             alt="Stat Streak"
+            onError={hideOnError}
             loading="lazy"
             className="h-auto w-full md:w-[calc(50%-0.5rem)]"
           />
           <img
             src={`https://github-readme-stats.vercel.app/api?username=${username}&show_icons=true&theme=algolia&count_private=true&line_height=27`}
             alt="Github Stats"
+            onError={hideOnError}
             loading="lazy"
             className="h-auto w-full md:w-[calc(50%-0.5rem)]"
           />
