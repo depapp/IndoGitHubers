@@ -30,6 +30,8 @@ import {
 import { useMostActiveUsers } from '@/lib/api'
 import { formatNumber, makeInitial, shareToSocial } from '@/lib/utils'
 
+const BADGE_ORIGIN = 'https://indogithubers.net'
+
 export const Detail = () => {
   const { data, isLoading, isError } = useMostActiveUsers()
   const { username } = useParams()
@@ -174,8 +176,9 @@ export const Detail = () => {
 
         <div className="relative flex flex-col gap-4">
           <img
-            src={`https://indogithubers-badge.vercel.app/badge?username=${username}&style=${styleType}`}
+            src={`/api/badge?username=${username}&style=${styleType}`}
             alt="Preview Badge"
+            className="self-center"
             loading="lazy"
           />
 
@@ -217,8 +220,8 @@ export const Detail = () => {
             <CopyButton
               text={
                 badgeType === 'markdown'
-                  ? `![IndoGitHubers-badge](https://indogithubers-badge.vercel.app/badge?username=${username}&style=${styleType})`
-                  : ` <img src="https://indogithubers-badge.vercel.app/badge?username=${username}&style=${styleType}" alt="IndoGitHubers Badge">`
+                  ? `![IndoGitHubers-badge](${BADGE_ORIGIN}/api/badge?username=${username}&style=${styleType})`
+                  : ` <img src="${BADGE_ORIGIN}/api/badge?username=${username}&style=${styleType}" alt="IndoGitHubers Badge">`
               }
               fullWidth
               withInput={true}
